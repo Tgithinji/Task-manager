@@ -4,7 +4,7 @@
 
 **TaskFlow** is a simple yet powerful task manager that helps users organize and prioritize their daily work.
 
-- **Who it’s for:** Students, professionals, and small teams who want a lightweight tool to manage tasks without being overwhelmed.
+- **Who it's for:** Students, professionals, and small teams who want a lightweight tool to manage tasks without being overwhelmed.
 - **Why it matters:** Most task apps are bloated or expensive. TaskFlow focuses on **simplicity + AI enhancements** to make productivity frictionless.
 
 ---
@@ -23,18 +23,100 @@
 
 - **Database:**
 
-  - PostgreSQL with SQLAlchemy ORM
+  - **Supabase** (PostgreSQL with built-in auth and real-time features)
 
 - **Other Tools:**
 
   - Docker (containerization)
-  - JWT (authentication)
+  - JWT (authentication via Supabase)
   - Pytest (testing)
   - GitHub Actions (CI/CD)
 
 - **Deployment:**
   - Backend → Render / Railway
   - Frontend → Netlify / Vercel
+
+---
+
+## 🚀 Getting Started
+
+### Backend Setup
+
+1. **Navigate to the backend directory:**
+
+   ```bash
+   cd backend
+   ```
+
+2. **Set up environment variables:**
+
+   ```bash
+   cp .env.example .env
+   # Edit .env with your Supabase credentials
+   ```
+
+3. **Install dependencies and start the server:**
+
+   ```bash
+   # Option 1: Use the startup script
+   ./start.sh
+
+   # Option 2: Manual setup
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   uvicorn main:app --reload
+   ```
+
+4. **Set up the database:**
+   - Go to your Supabase project dashboard
+   - Run the SQL commands from `database_schema.sql` in the SQL editor
+
+### API Endpoints
+
+The TaskFlow API provides the following endpoints:
+
+#### Root
+
+- `GET /` - Welcome message
+
+#### Tasks
+
+- `GET /tasks` - Get all tasks (optional: `?user_id=123`)
+- `GET /tasks/{task_id}` - Get specific task
+- `POST /tasks` - Create new task
+- `PUT /tasks/{task_id}` - Update task
+- `DELETE /tasks/{task_id}` - Delete task
+
+#### Users
+
+- `GET /users` - Get all users
+- `GET /users/{user_id}` - Get specific user
+- `POST /users` - Create new user
+- `PUT /users/{user_id}` - Update user
+- `DELETE /users/{user_id}` - Delete user
+
+### API Documentation
+
+Once the server is running, visit:
+
+- **Interactive API docs:** http://localhost:8000/docs
+- **Alternative docs:** http://localhost:8000/redoc
+
+---
+
+## 📁 Project Structure
+
+```
+task_manager/
+├── README.md
+└── backend/
+    ├── main.py              # FastAPI application with all routes
+    ├── requirements.txt     # Python dependencies
+    ├── .env.example        # Environment variables template
+    ├── database_schema.sql # Database setup SQL
+    └── start.sh           # Quick startup script
+```
 
 ---
 
