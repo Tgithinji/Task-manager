@@ -55,22 +55,49 @@
    # Edit .env with your Supabase credentials
    ```
 
+   Your `.env` file should contain:
+
+   ```bash
+   SUPABASE_URL=https://vjpjridrtnwkppancmhz.supabase.co
+   SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqcGpyaWRydG53a3BwYW5jbWh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNDQ1NjQsImV4cCI6MjA3MzcyMDU2NH0.qyzInMmkEt4v5S9twhPO9kE2i8R3ux6AGMjVHX1Ee1k
+   DEBUG=True
+   HOST=localhost
+   PORT=8000
+   ```
+
 3. **Install dependencies and start the server:**
 
    ```bash
-   # Option 1: Use the startup script
+   # Option 1: Use the startup script (recommended)
    ./start.sh
 
    # Option 2: Manual setup
    python3 -m venv venv
    source venv/bin/activate
    pip install -r requirements.txt
-   uvicorn main:app --reload
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
    ```
 
-4. **Set up the database:**
-   - Go to your Supabase project dashboard
-   - Run the SQL commands from `database_schema.sql` in the SQL editor
+4. **Set up the Supabase database:**
+
+   - Go to your Supabase project dashboard: https://supabase.com/dashboard
+   - Navigate to the SQL Editor
+   - Run the SQL commands from `database_schema.sql` to create tables and sample data
+   - The schema includes:
+     - `users` table with sample users
+     - `tasks` table with task status enum and foreign key to users
+     - Row Level Security (RLS) policies for data protection
+
+5. **Verify the setup:**
+
+   ```bash
+   # Test the API endpoints
+   curl http://localhost:8000/
+   curl http://localhost:8000/tasks
+   curl http://localhost:8000/users
+   ```
+
+   The API will work with mock data if Supabase is not configured, but for full functionality, ensure your Supabase database is set up correctly.
 
 ### API Endpoints
 
